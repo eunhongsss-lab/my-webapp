@@ -422,14 +422,18 @@ function renderHistory() {
     card.className = 'history-day';
 
     const dow = WEEKDAYS[day.dow] ?? '';
-    const head = document.createElement('div');
+    // 헤더(날짜)를 탭하면 상세 종목 목록이 펼쳐진다. 위임 처리용으로 data-action 부여.
+    const head = document.createElement('button');
+    head.type = 'button';
     head.className = 'history-day-head';
+    head.dataset.action = 'toggle-detail';
+    head.setAttribute('aria-expanded', 'false');
     head.innerHTML =
-      `<span class="history-date">${escapeHtml(date)} (${dow})</span>` +
+      `<span class="history-date"><span class="history-caret" aria-hidden="true">▸</span> ${escapeHtml(date)} (${dow})</span>` +
       `<span class="category-count">완료 ${totalDone}/${items.length}</span>`;
     card.appendChild(head);
 
-    // 카테고리별로 "완료 1개 이상"인 것만 요약 표시
+    // 요약 줄: 탭하기 전에도 보이는 카테고리별 완료 현황(완료 1개 이상만)
     CATEGORIES.forEach((category) => {
       const inCat = items.filter((it) => it.category === category);
       const doneInCat = inCat.filter((it) => it.completed).length;
@@ -441,6 +445,32 @@ function renderHistory() {
       card.appendChild(line);
     });
 
+    // 상세: 카테고리별로 그날 기록한 모든 종목과 세트·횟수·무게를 표시(기본 접힘)
+    const detail = document.createElement('div');
+    detail.className = 'history-detail hidden';
+
+    CATEGORIES.forEach((category) => {
+      const inCat = items.filter((it) => it.category === category);
+      if (inCat.length === 0) return;
+
+      const group = document.createElement('div');
+      group.className = 'history-cat';
+      group.innerHTML = `<div class="history-cat-name">${escapeHtml(category)}</div>`;
+
+      inCat.forEach((it) => {
+        const ex = document.createElement('div');
+        ex.className = 'history-exercise' + (it.completed ? ' is-done' : '');
+        ex.innerHTML =
+          `<span class="history-ex-check" aria-hidden="true">${it.completed ? '✅' : '⬜'}</span>` +
+          `<span class="history-ex-name">${escapeHtml(it.name)}</span>` +
+          `<span class="history-ex-meta">${it.sets}세트 · ${it.reps}회 · ${it.weight}kg</span>`;
+        group.appendChild(ex);
+      });
+
+      detail.appendChild(group);
+    });
+
+    card.appendChild(detail);
     historyListEl.appendChild(card);
   });
 }
@@ -487,6 +517,20 @@ document.addEventListener('DOMContentLoaded', () => {
   addBtn.addEventListener('click', addRoutine);
   historyBtn.addEventListener('click', toggleHistory);
   clearHistoryBtn.addEventListener('click', clearHistory);
+
+  // 기록 날짜(헤더)를 탭하면 그날 상세 종목 목록을 펼치고 접는다.
+  historyListEl.addEventListener('click', (e) => {
+    const head = e.target.closest('[data-action="toggle-detail"]');
+    if (!head) return;
+    const card = head.closest('.history-day');
+    const detail = card && card.querySelector('.history-detail');
+    if (!detail) return;
+    const willShow = detail.classList.contains('hidden');
+    detail.classList.toggle('hidden');
+    head.setAttribute('aria-expanded', willShow ? 'true' : 'false');
+    const caret = head.querySelector('.history-caret');
+    if (caret) caret.textContent = willShow ? '▾' : '▸';
+  });
   // 종목명 입력 후 Enter로도 추가
   nameInput.addEventListener('keydown', (e) => {
     if (e.key === 'Enter') addRoutine();

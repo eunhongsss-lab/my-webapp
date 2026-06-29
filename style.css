@@ -305,16 +305,82 @@ body {
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
 }
 
+/* 헤더(날짜) — 탭하면 상세가 펼쳐지는 버튼 */
 .history-day-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
+  width: 100%;
+  padding: 0;
+  background: none;
+  border: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
   margin-bottom: 8px;
 }
 
 .history-date {
   font-weight: 700;
+}
+
+.history-caret {
+  display: inline-block;
+  width: 1em;
+  color: var(--text-muted);
+  font-size: 0.85em;
+}
+
+/* 펼쳐지는 상세 영역 */
+.history-detail {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* 접힘 상태가 .history-detail의 display:flex보다 우선하도록 */
+.history-detail.hidden {
+  display: none;
+}
+
+.history-cat-name {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 4px;
+}
+
+.history-exercise {
+  display: flex;
+  align-items: baseline;
+  gap: 4px 8px;
+  flex-wrap: wrap;
+  padding: 3px 0;
+  font-size: 0.92rem;
+}
+
+.history-ex-check {
+  flex: 0 0 auto;
+  font-size: 0.85rem;
+}
+
+.history-ex-name {
+  font-weight: 600;
+}
+
+.history-ex-meta {
+  color: var(--text-muted);
+}
+
+/* 미완료 종목은 살짝 흐리게 */
+.history-exercise:not(.is-done) .history-ex-name,
+.history-exercise:not(.is-done) .history-ex-meta {
+  opacity: 0.6;
 }
 
 .history-line {
