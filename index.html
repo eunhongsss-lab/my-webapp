@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="순수 HTML/CSS/JS로 만든 운동 루틴 관리 웹앱. 카테고리별 종목 관리와 요일별 운동 기록.">
+  <title>💪 오늘의 운동 루틴</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💪</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <h1>💪 오늘의 운동 루틴</h1>
+    </header>
+
+    <!-- 종목 추가 입력 영역 -->
+    <section class="add-form" id="addForm">
+      <input type="text" id="nameInput" class="input" placeholder="운동 이름 (예: 푸시업)">
+      <select id="categoryInput" class="input">
+        <option value="가슴">가슴</option>
+        <option value="전면·측면 어깨">전면·측면 어깨</option>
+        <option value="등">등</option>
+        <option value="후면 어깨">후면 어깨</option>
+        <option value="하체">하체</option>
+      </select>
+      <input type="number" id="setsInput" class="input input-sm" placeholder="세트" min="0">
+      <input type="number" id="repsInput" class="input input-sm" placeholder="횟수" min="0">
+      <input type="number" id="weightInput" class="input input-sm" placeholder="kg" min="0" step="0.5">
+      <button type="button" id="addBtn" class="btn-add">추가</button>
+    </section>
+
+    <!-- 목록 위 도구 영역 -->
+    <div class="toolbar">
+      <button type="button" id="historyBtn" class="btn-reset">📅 기록 보기</button>
+      <button type="button" id="resetBtn" class="btn-reset">오늘 운동 다시 시작</button>
+    </div>
+
+    <!-- 운동 목록이 채워질 컨테이너 -->
+    <main>
+      <div id="list" class="list"></div>
+    </main>
+
+    <!-- 운동 기록 (요일/날짜별) -->
+    <section id="history" class="history hidden">
+      <div class="history-head">
+        <h2 class="history-title">📅 운동 기록</h2>
+        <button type="button" id="clearHistoryBtn" class="btn-sm btn-danger">기록 전체 삭제</button>
+      </div>
+      <div id="historyList" class="history-list"></div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
